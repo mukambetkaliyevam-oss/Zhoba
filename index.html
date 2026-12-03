@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Сәрсеке және Қаныш</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: геологиялық кесінді — әр бөлім жыныс қабаты сияқты; мыс (Жезқазған) пен малахит түстері, оң жақта робот-көмекші */
+:root{
+  --bg:#eef1f2; --surface:#ffffff; --surface-2:#e3e8ea; --ink:#18252c; --muted:#56656d; --line:#cdd6da;
+  --copper:#a8541f; --copper-soft:#f4e2d4; --mal:#1d6e5a; --mal-soft:#d7ece5; --on:#ffffff; --deep:#1c3440;
+  --f-display:"PT Serif",Georgia,"Times New Roman",serif;
+  --f-body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f171b; --surface:#172228; --surface-2:#1f2d34; --ink:#e7eef0; --muted:#9db0b8; --line:#2c3d45;
+  --copper:#e08a52; --copper-soft:#3a271b; --mal:#4fc0a0; --mal-soft:#173a31; --on:#ffffff; --deep:#22414f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f171b; --surface:#172228; --surface-2:#1f2d34; --ink:#e7eef0; --muted:#9db0b8; --line:#2c3d45;
+  --copper:#e08a52; --copper-soft:#3a271b; --mal:#4fc0a0; --mal-soft:#173a31; --on:#ffffff; --deep:#22414f; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+img{max-width:100%}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0;font-weight:700}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem)}
+h3{font-size:1.2rem}
+p{margin:0}
+a{color:var(--mal)}
+.eyebrow{font-family:var(--f-mono);font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--copper)}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--copper);outline-offset:2px;border-radius:6px}
+.btn{border:0;border-radius:999px;padding:.7rem 1.15rem;background:var(--copper);color:var(--on);font-weight:600;text-decoration:none;display:inline-flex;gap:.5rem;align-items:center}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+
+/* top */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--bg)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:1rem;padding-block:.65rem}
+.logo{font-family:var(--f-display);font-weight:700;font-size:1.1rem;color:var(--ink);text-decoration:none;display:flex;gap:.55rem;align-items:center}
+.logo i{width:20px;height:20px;border-radius:5px;background:linear-gradient(135deg,var(--copper) 0 50%,var(--mal) 50% 100%);transform:rotate(45deg) scale(.8)}
+.nav{display:flex;gap:1.1rem;margin-left:auto;flex-wrap:wrap}
+.nav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:.93rem}
+.nav a:hover{color:var(--ink)}
+@media (max-width:860px){.nav{display:none}}
+
+/* hero */
+.hero{background:var(--deep);color:#eef4f5;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:2.4rem;align-items:center;padding-block:3.4rem 3rem;position:relative}
+.hero .eyebrow{color:#f0b48a}
+.hero h1{font-size:clamp(2.2rem,5.4vw,3.9rem);margin-block:.7rem 1rem;color:#fff}
+.hero h1 em{font-style:italic;color:#f0b48a;font-weight:400}
+.hero .lead{color:#c5d4d9;font-size:1.08rem;max-width:36rem}
+.hero .cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem}
+.hero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.3)}
+.strata{position:absolute;inset:auto 0 0 0;height:14px;background:repeating-linear-gradient(90deg,#a8541f 0 60px,#1d6e5a 60px 110px,#c9894f 110px 150px,#2b5563 150px 230px)}
+.portrait{border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:1.3rem;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:1rem;min-width:0}
+.portrait blockquote{margin:0;font-family:var(--f-display);font-style:italic;font-size:1.25rem;line-height:1.45;color:#fff}
+.portrait cite{font-style:normal;font-family:var(--f-mono);font-size:.78rem;color:#f0b48a}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.facts div{border-top:2px solid #f0b48a;padding-top:.45rem}
+.facts b{display:block;font-family:var(--f-display);font-size:1.5rem;color:#fff;font-variant-numeric:tabular-nums;line-height:1.1}
+.facts span{font-size:.8rem;color:#b5c6cc}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+
+section{padding-block:3.2rem}
+.sec-head{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.6rem;max-width:46rem}
+.sec-head p{color:var(--muted)}
+.alt{background:var(--surface)}
+.alt .card{background:var(--bg)}
+
+/* bio */
+.bio{display:grid;grid-template-columns:1.3fr 1fr;gap:1.6rem}
+.prose{display:flex;flex-direction:column;gap:1rem;max-width:40rem}
+.roles{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag{font-family:var(--f-mono);font-size:.78rem;padding:.3rem .7rem;border-radius:999px;background:var(--mal-soft);color:var(--ink)}
+.tag.c{background:var(--copper-soft)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.2rem 1.3rem;display:flex;flex-direction:column;gap:.7rem;min-width:0}
+.quote{border-left:4px solid var(--copper);padding:.2rem 0 .2rem 1rem;font-family:var(--f-display);font-style:italic;font-size:1.12rem}
+@media (max-width:820px){.bio{grid-template-columns:1fr}}
+
+/* story */
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem}
+.story .card b.n{font-family:var(--f-mono);font-size:.78rem;color:var(--copper)}
+.long-quote{margin-top:1.2rem;background:var(--deep);color:#e6eef0;border-radius:20px;padding:1.5rem 1.6rem;font-family:var(--f-display);font-size:1.08rem;line-height:1.65}
+.long-quote p+p{margin-top:.8rem}
+.long-quote .src{font-family:var(--f-mono);font-size:.78rem;color:#f0b48a;font-style:normal}
+details.more summary{cursor:pointer;color:#f0b48a;font-family:var(--f-body);font-weight:600;margin-top:.8rem}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;position:relative;display:flex;flex-direction:column;gap:.2rem}
+.tl::before{content:"";position:absolute;left:84px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:70px 1fr;gap:30px;padding:.7rem 0;position:relative}
+.tl li::before{content:"";position:absolute;left:78px;top:1.05rem;width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--copper)}
+.tl li.key::before{background:var(--copper)}
+.tl .y{font-family:var(--f-display);font-weight:700;font-size:1.3rem;color:var(--copper);text-align:right;font-variant-numeric:tabular-nums}
+.tl b{display:block}
+.tl span{color:var(--muted);font-size:.94rem}
+@media (max-width:520px){.tl::before{left:60px}.tl li{grid-template-columns:48px 1fr;gap:28px}.tl li::before{left:54px}.tl .y{font-size:1.05rem}}
+
+/* editions */
+.eds{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.ed-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.ed-list li{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;padding:.75rem 0;border-bottom:1px solid var(--line)}
+.ed-list li:last-child{border-bottom:0}
+.ed-list b{font-family:var(--f-display);font-size:1.08rem}
+.ed-list .yr{font-family:var(--f-mono);font-size:.8rem;color:var(--copper);white-space:nowrap;align-self:start;padding-top:.2rem}
+.ed-list span.d{grid-column:1/-1;color:var(--muted);font-size:.92rem}
+.parts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:1.2rem}
+.parts3 div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1rem;display:flex;flex-direction:column;gap:.3rem}
+.parts3 .k{font-family:var(--f-mono);font-size:.75rem;color:var(--mal)}
+.parts3 b{font-family:var(--f-display);font-size:1.15rem}
+.parts3 span{color:var(--muted);font-size:.9rem}
+@media (max-width:820px){.eds,.parts3{grid-template-columns:1fr}}
+
+/* analysis tabs */
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+.tabs button{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:.45rem 1rem;font-weight:600;font-size:.93rem}
+.tabs button[aria-selected="true"]{background:var(--deep);border-color:var(--deep);color:#fff}
+.pane{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.9rem}
+.pane .card h3{font-size:1.12rem}
+.pane .card .sec{font-family:var(--f-mono);font-size:.75rem;color:var(--copper);letter-spacing:.05em;text-transform:uppercase}
+.pane .card p{font-size:.95rem}
+.trait{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto}
+.summary{margin-top:1rem;padding:1rem 1.2rem;border-radius:14px;background:var(--mal-soft);font-size:.98rem}
+
+/* art */
+.devices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.7rem;margin-top:1rem}
+.devices div{border:1px solid var(--line);border-radius:14px;padding:.85rem .95rem;background:var(--surface)}
+.devices b{display:block;font-family:var(--f-display);font-size:1.05rem}
+.devices span{color:var(--muted);font-size:.9rem}
+
+/* conclusion */
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+.four div{background:var(--surface);border-radius:16px;padding:1rem;border-top:4px solid var(--mal);display:flex;flex-direction:column;gap:.35rem}
+.four b{font-family:var(--f-display);font-size:1.05rem}
+.four span{color:var(--muted);font-size:.9rem}
+@media (max-width:900px){.four{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.four{grid-template-columns:1fr}}
+
+/* quiz */
+.quiz{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.7rem}
+.q p.t{font-weight:600}
+.q .opts{display:flex;flex-direction:column;gap:.4rem}
+.q .opts button{text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:.5rem .8rem;font-size:.95rem}
+.q .opts button.ok{border-color:var(--mal);background:var(--mal-soft)}
+.q .opts button.no{border-color:var(--copper);background:var(--copper-soft)}
+.q .why{font-size:.9rem;color:var(--muted)}
+.score{font-family:var(--f-mono);color:var(--muted);margin-top:1rem}
+.score b{color:var(--ink)}
+@media (max-width:820px){.quiz{grid-template-columns:1fr}}
+
+.srcs{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.35rem;color:var(--muted);font-size:.92rem}
+.srcs a{word-break:break-word}
+footer{border-top:1px solid var(--line);padding-block:1.6rem;color:var(--muted);font-size:.9rem}
+
+/* robot */
+.bot-svg{display:block;width:100%;height:auto}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.b-bob{animation:bob 2.8s ease-in-out infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.b-eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
+@keyframes lamp{0%,100%{opacity:.25}50%{opacity:.75}}
+.b-lamp{animation:lamp 2.2s ease-in-out infinite}
+.meet{padding-block:2rem}
+.meet .card{display:grid;grid-template-columns:150px 1fr;gap:1.5rem;align-items:center;padding:1.3rem 1.5rem;border-radius:22px}
+.meet .botb{border:0;background:none;padding:0}
+.meet h2{font-size:1.55rem}
+.meet h2 span{color:var(--copper)}
+.bubble{position:relative;background:var(--surface-2);border-radius:16px;padding:.8rem 1rem;margin-top:.6rem}
+.chips{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.8rem}
+.chips button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:.4rem .85rem;font-size:.9rem}
+.chips button:hover{border-color:var(--copper)}
+.hint{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);text-align:center}
+@media (max-width:620px){.meet .card{grid-template-columns:1fr}.meet .botb{width:120px;margin:0 auto}}
+.fab{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:70px;height:70px;border-radius:50%;border:3px solid var(--copper);background:var(--surface);box-shadow:0 8px 24px rgba(10,20,25,.28);padding:5px;display:grid;place-items:center;transition:transform .2s}
+.fab:hover{transform:scale(1.06)}
+.fab .lab{position:absolute;right:76px;top:50%;transform:translateY(-50%);background:var(--deep);color:#fff;font-size:.8rem;font-weight:600;border-radius:999px;padding:.25rem .7rem;white-space:nowrap}
+@media (max-width:520px){.fab .lab{display:none}}
+.panel{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;width:min(410px,calc(100vw - 32px));height:min(620px,calc(100vh - 100px));background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 50px rgba(10,20,25,.32);display:flex;flex-direction:column;overflow:hidden}
+.panel header{display:flex;gap:.7rem;align-items:center;padding:.7rem .9rem;background:var(--deep);color:#fff}
+.panel header .av{width:42px;flex:none}
+.panel header b{font-family:var(--f-display);font-size:1.05rem;display:block}
+.panel header small{opacity:.8;font-size:.8rem}
+.panel header button{margin-left:auto;border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:50%;width:34px;height:34px;font-size:1.05rem;flex:none}
+.log{flex:1;overflow-y:auto;padding:.9rem;display:flex;flex-direction:column;gap:.6rem;min-height:0}
+.msg{max-width:88%;padding:.6rem .85rem;border-radius:16px;white-space:pre-wrap;font-size:.95rem;line-height:1.5}
+.msg.bot{background:var(--surface-2);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--copper);color:var(--on);align-self:flex-end;border-bottom-right-radius:4px}
+.msg.think{color:var(--muted);font-style:italic}
+.panel .chips{padding:0 .9rem;margin:0 0 .5rem;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+.panel .chips button{flex:none;font-size:.82rem;padding:.3rem .7rem}
+.panel form{display:flex;gap:.45rem;padding:.7rem .9rem;border-top:1px solid var(--line)}
+.panel input{flex:1;min-width:0;border:2px solid var(--line);border-radius:999px;padding:.55rem .9rem;background:var(--bg);color:var(--ink)}
+.panel form .btn{padding:.55rem .95rem}
+.mode{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);padding:0 .9rem .4rem}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top"><i></i>Сәрсеке · Қаныш</a>
+  <nav class="nav">
+    <a href="#bio">Өмірбаян</a><a href="#path">Зерттеу жолы</a><a href="#books">Басылымдар</a><a href="#analysis">Талдау</a><a href="#art">Көркемдік</a><a href="#quiz">Тест</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<section class="hero" style="padding:0"><div class="wrap">
+  <div>
+    <span class="eyebrow">Инженер-металлург · жазушы · публицист</span>
+    <h1>Медеу Сәрсеке және <em>«Қазақтың Қанышы»</em></h1>
+    <p class="lead">Қазақ әдебиеті мен ғылымын бір арнаға тоғыстырған қаламгер академик Қаныш Сәтбаевтың өмірін жарты ғасырдан астам зерттеді. Бұл бетте оның өмірі, зерттеу жолы, роман-эссенің басылымдары мен талдауы жинақталған. Сұрағыңыз болса, робот-көмекші Кентасқа жазыңыз.</p>
+    <div class="cta"><a class="btn" href="#bio">Танысуды бастау</a><button class="btn ghost" id="heroAsk" type="button">Роботтан сұрау</button></div>
+  </div>
+  <div class="portrait">
+    <blockquote>«Мен жасымнан Сәтбаев сияқты инженер болуды арман еттім... Болмасаң да ұқсап бақ».</blockquote>
+    <cite>Медеу Сәрсеке, сұхбаттан</cite>
+    <div class="facts">
+      <div><b>1936</b><span>2 қаңтар, Қайнар ауылы</span></div>
+      <div><b>12 жыл</b><span>мұрағат пен сапарлар</span></div>
+      <div><b>400+</b><span>замандас естелігі</span></div>
+      <div><b>340 мың</b><span>жалпы таралым</span></div>
+      <div><b>112 ел</b><span>ЮНЕСКО дерегі</span></div>
+      <div><b>18–19</b><span>басылым, 3 тілде</span></div>
+    </div>
+  </div>
+</div><div class="strata" aria-hidden="true"></div></section>
+
+<section class="meet" id="meet"><div class="wrap"><div class="card">
+  <div><button class="botb" id="botBtn" type="button" aria-label="Кентас роботы: кеңес алу үшін басыңыз"></button><p class="hint">мені бас</p></div>
+  <div>
+    <h2>Сәлем, мен <span>Кентас</span>!</h2>
+    <p style="color:var(--muted)">Сәрсеке мен Сәтбаев туралы осы беттегі ақпаратты білетін робот-көмекшімін. Күрделі тұсты қарапайым тілмен түсіндіріп, сұрағыңызға жауап беремін.</p>
+    <div class="bubble" id="tip" aria-live="polite">Білесіз бе? Медеу Сәрсекенің бұл тақырыпқа келуіне академик Әлкей Марғұлан түрткі болған.</div>
+    <div class="chips" id="meetChips"></div>
+  </div>
+</div></div></section>
+
+<section id="bio" class="alt"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Өмірбаян</span><h2>Ғалым, инженер, жазушы</h2></div>
+  <div class="bio">
+    <div class="prose">
+      <div class="roles"><span class="tag c">инженер-металлург</span><span class="tag">жазушы</span><span class="tag">публицист</span><span class="tag c">ғылыми фантастика</span></div>
+      <p>Медеу Сапаұлы Сәрсеке 1936 жылы 2 қаңтарда Семей облысы, Абыралы ауданының Қайнар ауылында дүниеге келді. Балалық шағы соғыс және соғыстан кейінгі ауыр жылдарға тап келді. Бұл кезең оның өмірлік ұстанымын қалыптастыруға серпін берді.</p>
+      <p>Ол қазақ әдебиетіндегі ғылыми фантастика жанрының негізін қалаушылардың бірі. Әдебиет пен ғылымды бір арнаға тоғыстырған сирек дарын иесі.</p>
+      <p>Қаныш Имантайұлы туралы жазуы кездейсоқ емес. Бір жағынан, ол бала кезінен Сәтбаевтай инженер болуды армандады. Екінші жағынан, инженер-металлург ретінде күрделі геологиялық және металлургиялық процестерді кәсіби тұрғыдан қатесіз жеткізе алды.</p>
+    </div>
+    <div class="card">
+      <span class="eyebrow">Неге дәл Сәрсеке?</span>
+      <p class="quote">«Тілің жақсы, қиялың жүйрік, ғылыми сауатың жетерлік... Техника саласын білесің».</p>
+      <p style="color:var(--muted);font-size:.94rem">Академик Әлкей Марғұлан Медеудің үш кітабын оқып шығып, оған фантастикалық шығармаларын сәл ірке тұрып, Қаныш Сәтбаевты зерттеуді ұсынды. Медеу бір жұма ойланып, «жазамын» деп келісті.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="path"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Зерттеу жолы</span><h2>Жарты ғасырлық ізденіс</h2><p>1963 жылы басталған жұмыс 50 жылдан астам (кейбір деректерде 60 жылға жуық) уақытқа созылды.</p></div>
+  <div class="story">
+    <div class="card"><b class="n">Марғұланның тапсырмасы</b><p>Зерттеуді Семейден бастау: Қаныштың оқуын, мұғалімдік кезеңін жүйелеу. Ұстаздары кім болды, екі жыл мұғалім болғанда кімдерді оқытты?</p></div>
+    <div class="card"><b class="n">Сапарлар</b><p>Баянауыл, Ұлытау–Жезқазған, Қарағанды, Қызылорда, Ташкент, Том, Мәскеу, Ленинград, Алматы мұрағаттары мен өңірлері.</p></div>
+    <div class="card"><b class="n">Естеліктер</b><p>Сәтбаевты көзі көрген 400-ден астам замандастың естелігі жиналды. Шығарманың деректік негізі осы.</p></div>
+  </div>
+  <div class="long-quote">
+    <p>«Сондай күндердің бірінде Әлкей Марғұлан шақырды. Атақты академиктің кабинетіне кірдім. Қарасам алдында менің үш кітабым жатыр... „Сен фантастикалық шығармаларыңды сәл ірке тұрып, Қанекеңді зертте. Өзің Семейден екенсің, Қанекең өмірінің алты жылын Семейде өткізген“».</p>
+    <details class="more"><summary>Жалғасын оқу</summary>
+      <p>«„Осының бәрін зерттеп 3–4 айдан соң қайта кел. Содан кейін сені Қанекеңнің үйіне ертіп апарам, ойыңда жүрген 15–20 сұрақты дайындап әкеліп қоясың“. Шамам келе ме, ойланайын дедім. „Ойлан, бірақ жоқ деме“. Араға бір жұма салып Әлекеңмен қайыра кездестім. Бір жұма бойы ұйқы-күлкі көрмей іздендім. „Қаныш Сәтбаев туралы жазамын, аға“ дедім».</p>
+    </details>
+    <p class="src" style="margin-top:.9rem">Медеу Сәрсеке, журналистерге берген сұхбаттан · adebiportal.kz</p>
+  </div>
+
+  <h3 style="margin:2.2rem 0 1rem">Хронология</h3>
+  <ol class="tl">
+    <li><span class="y">1936</span><div><b>Дүниеге келді</b><span>2 қаңтар, Семей облысы, Абыралы ауданы, Қайнар ауылы.</span></div></li>
+    <li class="key"><span class="y">1963</span><div><b>Зерттеу басталды</b><span>Әлкей Марғұланның ұсынысымен Қаныш Сәтбаев туралы ізденіс басталды.</span></div></li>
+    <li><span class="y">1974</span><div><b>«Туған жердің асылы»</b><span>Ғалымның туған жері мен балалық шағы туралы деректі новеллалар жинағы («Камни родной земли»). «Жеке адамға табынушылықты дәріптеді» деген желеумен баспаханада тоқтатылды.</span></div></li>
+    <li class="key"><span class="y">1980</span><div><b>«Сатпаев», ЖЗЛ сериясы</b><span>Мәскеудегі «Молодая гвардия» баспасынан «Тамаша адамдар өмірі» сериясымен 100 мың данамен шықты. Қазақша нұсқасынан бұрын жарық көрді.</span></div></li>
+    <li><span class="y">1988</span><div><b>Қайта басылымдар</b><span>Елдегі жағдай өзгергеннен кейін кітап түрлі атаумен қайта басыла бастады. «Қаныш Сәтбаев» (1988–1989).</span></div></li>
+    <li class="key"><span class="y">1999</span><div><b>«Қазақтың Қанышы»</b><span>Ғалымның 100 жылдығына орай «Атамұра» баспасынан цензурасыз, толықтырылып шыққан негізгі нұсқа.</span></div></li>
+    <li><span class="y">2002</span><div><b>«Планета Сатпаева»</b><span>Орыс тіліндегі толықтырылған нұсқа.</span></div></li>
+    <li><span class="y">2005</span><div><b>«Нартұлға» сериясы</b><span>«Қаныш Сәтбаев» қайта басылды.</span></div></li>
+    <li><span class="y">2008–09</span><div><b>«Дара дарын»</b><span>Қаныш Сәтбаев туралы альбом-кітап.</span></div></li>
+    <li><span class="y">2015</span><div><b>Шығармалары, 4-том</b><span>«Қазақтың Қанышы. Деректі ғұмырнама-роман». Астана: Фолиант.</span></div></li>
+    <li><span class="y">2024</span><div><b>Қайтыс болды</b><span>2024 жылы наурызда, 89-шы жасында. Абай облысында ақтық сапарға шығарылды. Президент Қ.-Ж. Тоқаев көңіл айту жеделхатын жолдады.</span></div></li>
+  </ol>
+</div></section>
+
+<section id="books" class="alt"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Басылымдар</span><h2>Бір кітап, көп атау</h2><p>Роман-эссе әр жылы тың деректермен толықтырылып, қазақ, орыс және ағылшын тілдерінде 18 рет (кей деректерде 19 рет) басылды. 1988 жылдан кейінгі 15 басылымның жалпы таралымы 340 мың данаға жетті.</p></div>
+  <div class="eds">
+    <div class="card"><span class="eyebrow">Қазақ тілінде</span>
+      <ul class="ed-list">
+        <li><b>«Қаныш Сәтбаев»</b><span class="yr">1988–89, 2005</span><span class="d">Алғашқы қазақша басылымдар; 2005 жылы «Нартұлға» сериясымен.</span></li>
+        <li><b>«Қазақтың Қанышы»</b><span class="yr">1999</span><span class="d">100 жылдыққа орай «Атамұра» баспасынан, цензурасыз негізгі нұсқа.</span></li>
+        <li><b>«Қуғындалған Сәтбаев»</b><span class="yr">—</span><span class="d">1950-жылдардағы қиын кезең мен саяси қудалау туралы.</span></li>
+        <li><b>«Дара дарын»</b><span class="yr">2008–09</span><span class="d">Альбом-кітап.</span></li>
+        <li><b>«Қазақтың Қанышы. Феномен»</b><span class="yr">кейінгі</span><span class="d">Толықтырылған нұсқалар, соның ішінде «Фолиант» баспасының 8-басылымы.</span></li>
+        <li><b>«Қаныш елі», «Құлыпталған ғұмырнама»</b><span class="yr">—</span><span class="d">Басқа атаулармен шыққан басылымдар.</span></li>
+      </ul>
+    </div>
+    <div class="card"><span class="eyebrow">Орыс және ағылшын тілдерінде</span>
+      <ul class="ed-list">
+        <li><b>«Сатпаев»</b><span class="yr">1980</span><span class="d">ЖЗЛ сериясы, «Молодая гвардия», 100 мың дана. Тұңғыш ірі басылым.</span></li>
+        <li><b>«Планета Сатпаева»</b><span class="yr">2002</span><span class="d">«Сәтбаев ғаламшары», толықтырылған нұсқа.</span></li>
+        <li><b>«Через тернии»</b><span class="yr">—</span><span class="d">«Азапты жолмен»: ғалым тағдырының қалтарысты тұстары.</span></li>
+        <li><b>«Феномен» / «The Phenomenon»</b><span class="yr">—</span><span class="d">Орыс және ағылшын тілдеріндегі мерейтойлық басылымдар.</span></li>
+      </ul>
+      <p class="quote" style="font-size:1rem;margin-top:.4rem">«Заңғар ғалымның есімін туған жұртында айтқызбай жүрген кешегі керағар заманда, Медеудің ерлігімен жүзеге асқан іс!»<br><span style="font-family:var(--f-mono);font-style:normal;font-size:.76rem;color:var(--muted)">Әзілхан Нұршайықов</span></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="analysis"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Талдау</span><h2>Шығарманы зерттеу</h2><p>Екі бағыт: мұрағат құжаттары мен тарихи деректер, және Қаныш Сәтбаевтың адами бейнесі.</p></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" aria-controls="paneDocs" id="tabDocs">Мұрағат және деректер</button>
+    <button role="tab" aria-selected="false" aria-controls="paneHuman" id="tabHuman">Адами бейне</button>
+  </div>
+  <div id="paneDocs" role="tabpanel" aria-labelledby="tabDocs">
+    <div class="pane">
+      <div class="card"><span class="sec">«Ізденісте»</span><h3>Жезқазған кен орындарының тарихы</h3><p>1909 жылы 29 мамырда Жезқазған және басқа кен орындары британдық «Атбасар мыс кендерінің акционерлік қоғамына» 260 мың рубльге сатылған. 1904–1905 жылдары «Сібір синдикаты» алдын ала барлау жүргізген. Кен Сәтбаевқа дейін белгілі болған, бірақ оның көлемін ғылыми тұрғыдан анықтау әлі алда еді.</p></div>
+      <div class="card"><span class="sec">«Қыспақта»</span><h3>Ғылыми көзқарастар қайшылығы</h3><p>Сәтбаев кен орнын терең зерттеуді ұсынды, бірақ техникалық кеңес Яговкиннің екі бұрғылау қондырғысымен алдын ала барлау жоспарын қолдады. Таясияға жазған хатынан үзінді ғалымның өз сезімін көрсетеді.</p></div>
+      <div class="card"><span class="sec">«Ғұламалар алдында»</span><h3>Мыс қорын дәлелдеу</h3><p>Профессорлар М.А. Усов пен В.А. Ванюков Ғылым академиясының сессиясында Жезқазған мыс қорын ғылыми негіздеуге кеңес берді. Тұжырым беделге емес, дәлелге сүйенуі керек.</p></div>
+      <div class="card"><span class="sec">«Халкоммен сұхбат»</span><h3>Ғылым мен өндіріс</h3><p>Қаржыландыру үшін Серго Орджоникидземен кездесу. Ғылыми жаңалықтың өндіріске жетуіне мемлекеттік қолдау қажет болды.</p></div>
+    </div>
+    <p class="summary">Мұрағат материалдары Жезқазғанның бұрынғы тарихын, хаттар мен ғылыми еңбектер Сәтбаевтың ұстанымын ашады. Сондықтан роман-эссе бір тұлғаның өмірбаяны ғана емес, қазақ геологиясының ғылыми шежіресі.</p>
+  </div>
+  <div id="paneHuman" role="tabpanel" aria-labelledby="tabHuman" hidden>
+    <div class="pane">
+      <div class="card"><span class="sec">«Кенжетай»</span><h3>Балалық шақ</h3><p>Нұрлан Қасенов, Қамыш және Мұқыш Шәдетовтің естеліктерінде Қаныш бала кезінен ерекше мінезді, тапқыр, зерек болған. Өзен жағасынан түрлі тастар іздеп жинаған. Бұл болашақ геологтың алғашқы белгісі.</p><div class="trait"><span class="tag">зеректік</span><span class="tag">байқампаздық</span><span class="tag">ізденімпаздық</span></div></div>
+      <div class="card"><span class="sec">«Шырғалаңда»</span><h3>Ашаршылық жылдары</h3><p>1930-жылдары Қаныш Қарсақбай мен Жезқазғандағы барлау жұмыстарына жергілікті тұрғындарды орналастырды. Ол жұбайымен бірге аштықтан әлсіреген он екі баланың өмірін сақтап қалуға ықпал етті. Олардың бірі кейін белгілі археолог Кемел Ақышев болды.</p><div class="trait"><span class="tag c">мейірімділік</span><span class="tag c">жанашырлық</span><span class="tag c">азаматтық</span></div></div>
+      <div class="card"><span class="sec">«Ғұламалар алдында»</span><h3>Ғылыми батылдық</h3><p>1934 жылы Мәскеудегі сессияда Жезқазғанның мол қорын дәлелдеді. Академик Владимир Обручевке Жезқазғанды бесіктегі балаға теңеп, болашақта алыпқа айналатынын айтты.</p><div class="trait"><span class="tag">табандылық</span><span class="tag">көрегендік</span><span class="tag">батылдық</span></div></div>
+    </div>
+    <p class="summary">Сәтбаевтың ұлылығы ғылымға қосқан үлесімен ғана емес, биік адамгершілігімен, халқына жанашырлығымен және ел болашағына адалдығымен өлшенеді.</p>
+  </div>
+</div></section>
+
+<section id="art" class="alt"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Көркемдік ерекшеліктер</span><h2>Тарихи шындық пен көркем баяндау</h2><p>Тарихи деректер оқиғаның негізін қалайды, көркем баяндау олардың мәнін ашады. Көркемдік шешім деректі алмастырмайды, оны түсінікті әрі әсерлі етеді.</p></div>
+  <div class="bio">
+    <div class="prose">
+      <p>Ерекше назар «Ұлытау жотасында» бөліміне аударылады. Мұнда Сәтбаевтың Жезқазғандағы зерттеулері мен Үлкен Жезқазғанның болашағын негіздеуі көрсетіледі. Зерттеулер пайдалы қазбаны табумен шектелмей, тұтас өңірдің экономикалық маңызын айқындауға бағытталды.</p>
+      <p>Автор ғылыми жетістіктерді бөлек дерек ретінде бермей, олардың қалыптасу барысын, себеп-салдарын және нәтижесін байланыстыра баяндайды. Оқырман жетістіктің артында ұзақ ізденіс пен кедергілерді жеңу тұрғанын түсінеді.</p>
+    </div>
+    <div class="card"><span class="eyebrow">Бейне жасау тәсілдері</span>
+      <ul class="ed-list">
+        <li><b>Іс-әрекет</b><span class="d">Мінез бен ұстаным нақты шешімдер арқылы ашылады.</span></li>
+        <li><b>Психологиялық сипаттау</b><span class="d">Ойы мен толғанысы әрекетінің себебін түсіндіреді.</span></li>
+        <li><b>Портрет</b><span class="d">Кейіпкердің сыртқы бейнесін танытады.</span></li>
+        <li><b>Диалог</b><span class="d">Дүниетанымы мен пікір қайшылықтарын көрсетеді.</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="devices">
+    <div><b>Эпитет</b><span>Заттың не адамның қасиетін айқындайды.</span></div>
+    <div><b>Теңеу</b><span>Бір құбылысты екіншісімен салыстырады: Жезқазған «бесіктегі бала».</span></div>
+    <div><b>Метафора</b><span>Ауыспалы мағына арқылы ойға тереңдік береді.</span></div>
+    <div><b>Кейіптеу</b><span>Табиғат пен жансыз затқа адам сипатын береді.</span></div>
+  </div>
+</div></section>
+
+<section id="end"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Қорытынды</span><h2>Төрт бағыт бірін-бірі толықтырады</h2><p>«Қазақтың Қанышы» — тарихи деректілік пен көркем баяндау үйлескен, ғылымға адалдықты, еңбекқорлықты және туған елге қызметті дәріптейтін шығарма.</p></div>
+  <div class="four">
+    <div><b>Жазылу тарихы</b><span>Автордың ұзақ зерттеу еңбегін көрсетеді.</span></div>
+    <div><b>Мұрағат құжаттары</b><span>Туындының деректік негізін айқындайды.</span></div>
+    <div><b>Естеліктер</b><span>Сәтбаевтың адамдық болмысын танытады.</span></div>
+    <div><b>Көркемдік талдау</b><span>Бейненің әдебиетте қалай қалыптасқанын көрсетеді.</span></div>
+  </div>
+</div></section>
+
+<section id="quiz" class="alt"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Өзіңді тексер</span><h2>Шағын тест</h2><p>Жауапты таңдаңыз, түсініктеме бірден шығады.</p></div>
+  <div class="quiz" id="quizBox"></div>
+  <p class="score">Нәтиже: <b id="score">0</b> / <span id="total">0</span></p>
+</div></section>
+
+<section id="src"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Дереккөздер</span><h2>Пайдаланылған әдебиеттер</h2></div>
+  <ol class="srcs">
+    <li>Сәрсеке М. Шығармалары. 4-том. Қазақтың Қанышы. Деректі ғұмырнама-роман. Астана: Фолиант, 2015.</li>
+    <li>Сәтбаев Қ.И. Таңдамалы еңбектері. 1-том. Алматы: Ғылым, 1967.</li>
+    <li><a href="https://adebiportal.kz/kz/news/view/medeu-sarseke-qalamyndagy-qanys__25313" target="_blank" rel="noopener">Медеу Сәрсеке қаламындағы Қаныш — Әдебиет порталы</a></li>
+    <li><a href="https://kk.wikipedia.org/wiki/%D0%9C%D0%B5%D0%B4%D0%B5%D1%83_%D0%A1%D3%99%D1%80%D1%81%D0%B5%D0%BA%D0%B5" target="_blank" rel="noopener">Медеу Сәрсеке — Уикипедия</a></li>
+    <li><a href="https://semeytany.kz/6635/kazaktyn-kanyshyn-elemge-tanytkan" target="_blank" rel="noopener">Қазақтың Қанышын әлемге танытқан — semeytany.kz</a></li>
+    <li><a href="https://semeylib.kz/?page_id=11444" target="_blank" rel="noopener">semeylib.kz</a></li>
+    <li><a href="https://elib.kstu.kz/skelib/read/Irbis64b/TEMAT/?url=http%3A%2F%2Felib.kstu.kz%2Ffulltext%2Ftemat%2F2021%2FEgemen+Kazakstan_02072021_9.pdf" target="_blank" rel="noopener">Егемен Қазақстан, 02.07.2021</a></li>
+  </ol>
+</div></section>
+</main>
+<footer><div class="wrap">Медеу Сәрсеке және «Қазақтың Қанышы» · зерттеу жобасы</div></footer>
+
+<button class="fab" id="fab" type="button" aria-label="Кентас роботымен сөйлесу" hidden><span class="lab">Кентастан сұра</span><span id="fabBot" style="width:52px;display:block"></span></button>
+<div class="panel" id="panel" role="dialog" aria-label="Кентас чаты" hidden>
+  <header><span class="av" id="panelBot"></span><div><b>Кентас</b><small id="state">робот-көмекші</small></div><button id="closeP" type="button" aria-label="Жабу">✕</button></header>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="chips" id="panelChips"></div>
+  <p class="mode" id="mode"></p>
+  <form id="chatF"><input id="chatIn" placeholder="Сұрағыңызды жазыңыз..." aria-label="Сұрақ" autocomplete="off"><button class="btn" id="sendB" type="submit">Жіберу</button></form>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+/* robot svg: copper miner robot with a helmet lamp and a book */
+const BOT=`<svg class="bot-svg" viewBox="0 0 120 140" aria-hidden="true"><g class="b-bob">
+<path d="M22,40 q0,-24 38,-24 q38,0 38,24 z" fill="#d07a3c" stroke="#7a3a14" stroke-width="2.5"/>
+<rect x="16" y="38" width="88" height="8" rx="4" fill="#a8541f"/>
+<circle cx="60" cy="27" r="7" fill="#fff6d8" stroke="#7a3a14" stroke-width="2"/><circle class="b-lamp" cx="60" cy="27" r="12" fill="#ffd27a"/>
+<rect x="22" y="46" width="76" height="46" rx="18" fill="#1c3440" stroke="#4fc0a0" stroke-width="2.5"/>
+<rect x="31" y="54" width="58" height="30" rx="12" fill="#0b1a20"/>
+<g class="b-eyes"><circle cx="47" cy="68" r="5" fill="#4fc0a0"/><circle cx="73" cy="68" r="5" fill="#4fc0a0"/></g>
+<path d="M53,77 q7,5 14,0" stroke="#4fc0a0" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="12" y="60" width="9" height="18" rx="4" fill="#a8541f"/><rect x="99" y="60" width="9" height="18" rx="4" fill="#a8541f"/>
+<rect x="36" y="94" width="48" height="30" rx="12" fill="#e3e8ea" stroke="#1c3440" stroke-width="3"/>
+<path d="M46,102 h28 v15 h-28 z" fill="#1d6e5a"/><path d="M60,102 v15" stroke="#e3e8ea" stroke-width="1.5"/>
+<path d="M36,104 q-12,4 -10,16" stroke="#1c3440" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M84,104 q12,4 10,16" stroke="#1c3440" stroke-width="5" fill="none" stroke-linecap="round"/>
+</g><ellipse cx="60" cy="135" rx="28" ry="4" fill="#000" opacity=".14"/></svg>`;
+['#botBtn','#fabBot','#panelBot'].forEach(s=>$(s).innerHTML=BOT);
+
+/* knowledge base given to Claude */
+const KB=`Медеу Сапаұлы Сәрсеке: 1936 ж. 2 қаңтарда Семей облысы, Абыралы ауданы, Қайнар ауылында туған инженер-металлург, жазушы, публицист, қазақ ғылыми фантастикасының негізін қалаушылардың бірі. Балалығы соғыс және соғыстан кейінгі жылдарға тап келді. 1958 жылы Қазақ политехникалық институтының металлургия факультетін бітірді, газеттерде істеді, 1962 жылдан Қазақстан Жазушылар одағының мүшесі. Шығармалары: «Ғажайып Сәуле», «Көрінбестің көлеңкесі» повестері, «Жарылыс» романы, т.б. «Құрмет» орденінің иегері, Абай облысының құрметті азаматы. 2024 жылы наурызда (шамамен 20–21 наурыз), 89-шы жасында қайтыс болды; Абай облысында ақтық сапарға шығарылды; Президент Тоқаев көңіл айтты. Нақты қайтыс болған қаласы дереккөздерде көрсетілмеген.
+Қаныш Имантайұлы Сәтбаев: 1899 ж. 12 сәуірде (ескі стильмен 31 наурыз; кей деректе 11 сәуір) қазіргі Павлодар облысы, Баянауыл ауданында туған. Семейде оқып, мұғалім болған; Томск технологиялық институтын бітірген тау-кен инженері, геолог. Жезқазған мыс кен орнын зерттеген. Қазақ КСР Ғылым академиясының тұңғыш президенті, КСРО ҒА академигі (1946), Сталиндік (1942) және Лениндік (1958) сыйлықтардың лауреаты. 1964 ж. 31 қаңтарда Мәскеуде қайтыс болды, Алматыда жерленген.
+Сәтбаев туралы жазу себебі: бала кезден Сәтбаевтай инженер болуды армандаған («Мен жасымнан Сәтбаев сияқты инженер болуды арман еттім... Болмасаң да ұқсап бақ»); инженер-металлург ретінде геология мен металлургияны қатесіз жеткізе алды. Академик Әлкей Марғұлан оның үш кітабын оқып, фантастиканы сәл ірке тұрып Сәтбаевты зерттеуге, алдымен Семейдегі оқуы мен мұғалімдік кезеңінен бастауға кеңес берді (Қаныш Семейде 6 жыл өткізген; ұстаздары кім, екі жыл мұғалім болғанда кімдерді оқытты; 3–4 айдан соң қайта кел, 15–20 сұрақ дайында). Медеу бір жұма ойланып, келісті.
+Зерттеу 1963 жылы басталды. 12 жыл бойы Баянауыл, Ұлытау-Жезқазған, Қарағанды, Қызылорда, Ташкент, Том, Мәскеу, Ленинград, Алматы мұрағаттарын аралап, 400-ден астам замандастың естелігін жинады. Жалпы 50 жылдан астам (кейбір деректе 60 жылға жуық) зерттеді.
+1974: «Туған жердің асылы» («Камни родной земли») деректі новеллалар жинағы; «жеке адамға табынушылықты дәріптеді» деген идеологиялық желеумен баспаханада тоқтатылды. 1980: орысшаға аударып, Мәскеудегі «Молодая гвардия» баспасынан ЖЗЛ («Тамаша адамдар өмірі») сериясымен «Сатпаев» 100 мың данамен шықты (қазақшасынан бұрын). 1988 жылдан кейін түрлі атаумен 15 басылым, жалпы 340 мың дана. Барлығы 18 рет (кей деректе 19) қазақ, орыс, ағылшын тілдерінде басылды. ЮНЕСКО дерегі бойынша әлемнің 112 еліне тарады. Әзілхан Нұршайықов: «Заңғар ғалымның есімін туған жұртында айтқызбай жүрген кешегі керағар заманда, Медеудің ерлігімен жүзеге асқан іс!»
+Қазақша атаулар: «Қаныш Сәтбаев» (1988–1989; 2005 «Нартұлға» сериясы), «Қазақтың Қанышы» (1999, 100 жылдыққа, «Атамұра», цензурасыз негізгі нұсқа), «Қуғындалған Сәтбаев» (1950-жылдардағы саяси қудалау), «Дара дарын» (альбом-кітап, 2008–2009), «Қазақтың Қанышы. Феномен» («Фолиант» 8-басылымы), «Қаныш елі», «Құлыпталған ғұмырнама». Орыс/ағылшын: «Сатпаев» (1980), «Планета Сатпаева» (2002), «Через тернии», «Феномен»/«The Phenomenon». Шығармалары 4-том, Астана: Фолиант, 2015.
+Роман-эссе үш бөлім: «Баянаула аясында», «Ұлытау жотасында», «Алатау баурайында».
+Мұрағат деректері: «Ізденісте» — 1909 ж. 29 мамырда Жезқазған және басқа кен орындары британдық «Атбасар мыс кендерінің акционерлік қоғамына» 260 мың рубльге сатылды; 1904–1905 «Сібір синдикаты» барлау жүргізді. «Қыспақта» — Сәтбаевтың терең зерттеу жоспары техникалық кеңесте қолдау таппады, Яговкиннің екі бұрғылау қондырғысымен алдын ала барлауына рұқсат берілді; Таясияға жазған хаты (Ленинградтан оралғаны). «Ғұламалар алдында» — профессорлар М.А. Усов пен В.А. Ванюков Ғылым академиясының сессиясында мыс қорын негіздеуге кеңес берді. «Халкоммен сұхбат» — қаржы үшін Серго Орджоникидземен кездесу.
+Адами бейне: «Кенжетай» — балалық шақ; Нұрлан Қасенов, Қамыш, Мұқыш Шәдетов естеліктері: зерек, тапқыр, өзен жағасынан тас жинаған. «Шырғалаңда» — 1930-жылдардағы ашаршылық; Қарсақбай мен Жезқазған барлауына жергілікті тұрғындарды жұмысқа алды; жұбайымен 12 баланың өмірін сақтады, олардың бірі археолог Кемел Ақышев. «Ғұламалар алдында» — 1934 ж. Мәскеудегі сессияда Жезқазған қорын дәлелдеді; академик Владимир Обручевке Жезқазғанды бесіктегі балаға теңеп, болашақта алыпқа айналатынын айтты.
+Көркемдік: тарихи шындық пен көркем баяндау үйлесімі; «Ұлытау жотасында» бөлімінде Үлкен Жезқазғанның болашағы; тәсілдер — авторлық баяндау, іс-әрекет, психологиялық сипаттау, портрет, диалог; көркемдегіш құралдар — эпитет, теңеу, метафора, кейіптеу. Қорытынды: жазылу тарихы, мұрағат құжаттары, естеліктер, көркемдік талдау — төрт бағыт бірін-бірі толықтырады; шығарма ғылымға адалдықты, еңбекқорлықты, табандылықты, елге қызметті дәріптейді.`;
+const RULES=`Сен «Кентас» есімді мейірімді робот-көмекшісің. Медеу Сәрсеке және оның «Қазақтың Қанышы» роман-эссесі, Қаныш Сәтбаев туралы оқушыларға түсіндіресің. Негізгі дерек төмендегі білім қоры. Кез келген сұраққа жауап бер: қорда жоқ болса, өз жалпы біліміңді қолдан (Сәтбаев, Сәрсеке, қазақ әдебиеті, тарих, геология). Нақты сенімді болмаған дерекке «дереккөздерде нақты көрсетілмеген» деп ескерт, сан мен күнді ойдан шығарма. Тақырыптан тыс сұрақтарға да (кез келген сала: тарих, ғылым, мектеп пәндері, т.б.) толық және пайдалы жауап бер, тақырыпқа мәжбүрлеп қайтарма. Сенде интернетке тікелей қол жеткізу жоқ: ең соңғы жаңалықтар сұралса, білетініңді айтып, дерегің ескіруі мүмкін екенін ескерт. Деректерде алшақтық болса (18 не 19 басылым; 50 не 60 жыл), екеуін де айт. Жауапты пайдаланушының тілінде (әдепкі — қазақша) бер, қысқа әрі түсінікті: 2–6 сөйлем, қажет болса тізім. Markdown белгілерін (**, #) қолданба, қарапайым мәтін жаз.\n\nБІЛІМ ҚОРЫ:\n`+KB;
+
+/* offline fallback answers */
+const FAQ=[
+ {k:['кім','туралы айт','медеу','сәрсеке кім'],a:'Медеу Сапаұлы Сәрсеке (1936, Семей облысы, Абыралы ауданы, Қайнар ауылы) — инженер-металлург, жазушы, публицист. Қазақ ғылыми фантастикасының негізін қалаушылардың бірі. Ол Қаныш Сәтбаевтың өмірін 50 жылдан астам зерттеп, «Қазақтың Қанышы» роман-эссесін жазды.'},
+ {k:['қайтыс','өлді','қайтты','дүниеден','умер','смерть','2024'],a:'Медеу Сәрсеке 2024 жылы наурызда, 89-шы жасында қайтыс болды. Ол Абай облысында ақтық сапарға шығарылды, Президент Қасым-Жомарт Тоқаев отбасына көңіл айтты. Ал Қаныш Сәтбаев 1964 жылы 31 қаңтарда Мәскеуде қайтыс болып, Алматыда жерленген.'},
+ {k:['сәтбаев қайтыс','сәтбаев қашан','қаныш қайтыс','жерленген','1964'],a:'Қаныш Сәтбаев 1964 жылы 31 қаңтарда Мәскеуде қайтыс болды, Алматыда жерленген. Ол 1899 жылы қазіргі Павлодар облысы, Баянауыл ауданында туған.'},
+ {k:['сәтбаев кім','қаныш кім','академия','президент','сыйлық','лениндік'],a:'Қаныш Сәтбаев (1899–1964) — геолог, Жезқазған мыс кенін зерттеген ғалым. Қазақ КСР Ғылым академиясының тұңғыш президенті, КСРО ҒА академигі (1946), Сталиндік (1942) және Лениндік (1958) сыйлықтардың лауреаты.'},
+ {k:['оқыды','білім','институт','бітірді','мамандық'],a:'Медеу Сәрсеке 1958 жылы Қазақ политехникалық институтының металлургия факультетін бітірген инженер-металлург. 1962 жылдан Қазақстан Жазушылар одағының мүшесі.'},
+ {k:['шығарма','кітаптары','фантаст','жарылыс','сәуле'],a:'Медеу Сәрсекенің ғылыми-фантастикалық шығармалары: «Ғажайып Сәуле», «Көрінбестің көлеңкесі» повестері, «Жарылыс» романы. Деректі шығармаларының ішіндегі ең әйгілісі — «Қазақтың Қанышы».'},
+ {k:['марапат','орден','құрмет','награда'],a:'Медеу Сәрсеке «Құрмет» орденінің иегері және Абай облысының құрметті азаматы болған.'},
+ {k:['туған','қашан','қайда','1936'],a:'Медеу Сәрсеке 1936 жылы 2 қаңтарда Семей облысы, Абыралы ауданының Қайнар ауылында туған. Балалық шағы соғыс жылдарына тап келді.'},
+ {k:['марғұлан','неге','себеп','себебі'],a:'Екі себеп бар. Біріншісі, ол бала кезден Сәтбаевтай инженер болуды армандады. Екіншісі, академик Әлкей Марғұлан оның техниканы білетінін, тілі мен қиялы жүйрік екенін көріп, Сәтбаевты зерттеуге, алдымен Семейдегі оқу мен мұғалімдік кезеңінен бастауға кеңес берді.'},
+ {k:['12 жыл','мұрағат','естелік','400','қанша жыл','сапар'],a:'Зерттеу 1963 жылы басталды. 12 жыл бойы Баянауыл, Ұлытау–Жезқазған, Қарағанды, Қызылорда, Ташкент, Том, Мәскеу, Ленинград, Алматы мұрағаттарын аралап, 400-ден астам замандастың естелігін жинады. Жалпы 50 жылдан астам (кей деректе 60 жылға жуық) зерттеді.'},
+ {k:['1974','туған жердің асылы','тоқтат','цензура'],a:'1974 жылы «Туған жердің асылы» («Камни родной земли») жинағы дайындалды. Бірақ ол «жеке адамға табынушылықты дәріптеді» деген идеологиялық желеумен баспаханада тоқтатылды.'},
+ {k:['1980','жзл','молодая','сатпаев','орыс'],a:'1980 жылы Мәскеудегі «Молодая гвардия» баспасынан ЖЗЛ («Тамаша адамдар өмірі») сериясымен «Сатпаев» кітабы 100 мың данамен шықты. Бұл қазақша нұсқасынан бұрын жарық көрді.'},
+ {k:['басылым','атау','неше рет','таралым','340','феномен'],a:'Роман-эссе 18 рет (кей деректе 19) қазақ, орыс, ағылшын тілдерінде басылды. Атаулары: «Қаныш Сәтбаев», «Қазақтың Қанышы», «Қуғындалған Сәтбаев», «Дара дарын», «Қазақтың Қанышы. Феномен», «Сатпаев», «Планета Сатпаева», «Через тернии», «The Phenomenon». 1988 жылдан кейінгі 15 басылымның таралымы 340 мың дана.'},
+ {k:['112','юнеско','ел','нұршайықов'],a:'ЮНЕСКО дерегі бойынша «Сәтбаев» кітабы әлемнің 112 еліне тараған. Әзілхан Нұршайықов мұны «Медеудің ерлігімен жүзеге асқан іс» деп бағалады.'},
+ {k:['бөлім','құрылым','баянаула','ұлытау','алатау'],a:'Роман-эссе үш бөлімнен тұрады: «Баянаула аясында», «Ұлытау жотасында» және «Алатау баурайында».'},
+ {k:['1909','британ','атбасар','260','ізденісте'],a:'«Ізденісте» бөлімінде: 1909 жылы 29 мамырда Жезқазған және басқа кен орындары британдық «Атбасар мыс кендерінің акционерлік қоғамына» 260 мың рубльге сатылған. 1904–1905 жылдары «Сібір синдикаты» барлау жүргізген.'},
+ {k:['яговкин','қыспақ','кеңес','таясия'],a:'«Қыспақта» бөлімінде Сәтбаевтың терең зерттеу жоспары техникалық кеңесте толық қолдау таппайды. Оның орнына Яговкиннің екі бұрғылау қондырғысымен алдын ала барлау жоспары бекітіледі. Таясияға жазған хаты ғалымның өз көзқарасын көрсетеді.'},
+ {k:['орджоникидзе','серго','халком','қаржы'],a:'«Халкоммен сұхбат» бөлімінде Сәтбаев Жезқазғанды зерттеуге қаржы алу үшін Серго Орджоникидземен кездеседі. Бұл ғылымның өндіріске жетуі үшін мемлекеттік қолдау маңызды болғанын көрсетеді.'},
+ {k:['обручев','бесік','1934','усов','ванюков','ғұламалар'],a:'1934 жылы Мәскеудегі ғылыми сессияда Сәтбаев Жезқазғанның мол мыс қорын дәлелдеді. Профессорлар Усов пен Ванюков оған кеңес берген. Академик Обручевке Жезқазғанды бесіктегі балаға теңеп, болашақта алыпқа айналатынын айтты.'},
+ {k:['ашаршылық','бала','ақышев','шырғалаң','мейірім'],a:'«Шырғалаңда» бөлімінде 1930-жылдардағы ашаршылық суреттеледі. Сәтбаев жергілікті тұрғындарды барлау жұмысына алды, жұбайымен бірге 12 баланың өмірін сақтап қалды. Олардың бірі кейін белгілі археолог Кемел Ақышев болды.'},
+ {k:['кенжетай','балалық','тас','шәдетов','қасенов'],a:'«Кенжетай» бөлімінде Қаныштың балалығы суреттеледі. Нұрлан Қасенов, Қамыш, Мұқыш Шәдетов естеліктерінде ол зерек, тапқыр болған, өзен жағасынан түрлі тастар жинаған. Бұл болашақ геологтың алғашқы белгісі.'},
+ {k:['көркем','тәсіл','эпитет','теңеу','метафора','диалог'],a:'Автор тарихи шындықты көркем баяндаумен ұштастырады. Тәсілдері: авторлық баяндау, іс-әрекет, психологиялық сипаттау, портрет, диалог. Көркемдегіш құралдар: эпитет, теңеу, метафора, кейіптеу.'},
+ {k:['қорытынды','маңыз','құндылық'],a:'Шығарма тарихи деректілік пен көркемдікті үйлестіреді. Ол ғылымға адалдықты, еңбекқорлықты, табандылықты және елге қызмет етуді дәріптейді. Сондықтан бұл бір адамның өмірбаяны ғана емес, қазақ ғылымының шежіресі.'}
+];
+const QUICK=[['Медеу Сәрсеке кім?'],['Ол қашан қайтыс болды?'],['Неге Сәтбаев туралы жазды?'],['Кітап неше рет басылды?'],['Ашаршылық жылдары Қаныш не істеді?'],['Обручевпен әңгіме туралы айтшы'],['1974 жылғы кітапқа не болды?']];
+const TIPS=['Білесіз бе? Медеу Сәрсекенің бұл тақырыпқа келуіне академик Әлкей Марғұлан түрткі болған.','«Сатпаев» кітабы 1980 жылы алдымен орыс тілінде, ЖЗЛ сериясымен 100 мың данамен шықты.','Автор 12 жыл бойы 9 өңір мен қаланың мұрағатын аралап, 400-ден астам естелік жинады.','1909 жылы Жезқазған кен орындары британдық компанияға 260 мың рубльге сатылған.','Қаныш Сәтбаев Жезқазғанды бесіктегі балаға теңеп, болашақта алыпқа айналады деген.','Кітап ЮНЕСКО дерегі бойынша әлемнің 112 еліне тараған.'];
+
+let sp=null, busy=false, turns=[];
+const log=$('#log');
+function addMsg(text,cls){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function webLinks(q){const d=document.createElement('div');d.className='msg bot';const full=q+' Медеу Сәрсеке';
+ [['Google-дан іздеу ↗','https://www.google.com/search?q='+encodeURIComponent(full)],['Уикипедиядан іздеу ↗','https://kk.wikipedia.org/w/index.php?search='+encodeURIComponent(q)]].forEach(([t,u],i)=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=t;a.style.display='block';a.style.fontWeight='600';d.appendChild(a)});
+ log.appendChild(d);log.scrollTop=log.scrollHeight}
+function chips(el){QUICK.forEach(([q])=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>ask(q);el.appendChild(b)})}
+chips($('#meetChips')); chips($('#panelChips'));
+let greeted=false;
+function openP(){ $('#panel').hidden=false; $('#fab').hidden=true; if(!greeted){greeted=true;addMsg('Сәлем! Мен Кентаспын. Медеу Сәрсеке, «Қазақтың Қанышы» немесе Қаныш Сәтбаев туралы кез келген сұрақ қойыңыз.','bot')} setTimeout(()=>$('#chatIn').focus(),50) }
+function closeP(){ $('#panel').hidden=true; updFab() }
+$('#closeP').onclick=closeP; $('#fab').onclick=openP; $('#heroAsk').onclick=openP;
+let ti=0; $('#botBtn').onclick=()=>{ti=(ti+1)%TIPS.length;$('#tip').textContent=TIPS[ti]};
+function updFab(){ if(!$('#panel').hidden) return; const r=$('#meet').getBoundingClientRect(); $('#fab').hidden=!(r.bottom<0||r.top>innerHeight) }
+addEventListener('scroll',updFab,{passive:true}); updFab();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#panel').hidden) closeP()});
+const norm=s=>' '+s.toLowerCase().replace(/ё/g,'е')+' ';
+function faq(q){const s=norm(q);let best=null,bs=0;for(const e of FAQ){let sc=0;for(const k of e.k){if(s.includes(k)) sc+=k.length} if(sc>bs){bs=sc;best=e}} return bs>=3?best.a:null}
+function setMode(){ $('#mode').textContent = sp ? 'ИИ режимі: Claude жауап береді' : 'Жылдам жауап режимі: дайын жауаптар' }
+setMode();
+async function ask(q){ q=String(q).trim(); if(!q||busy) return; openP(); addMsg(q,'me'); $('#chatIn').value='';
+  if(!sp){ const a=faq(q); if(a){addMsg(a,'bot')} else {addMsg('Бұл сұраққа дайын жауабым жоқ. Интернеттен бірден іздеп көріңіз. Кез келген сұраққа жауап алу үшін бетті claude.ai аккаунтымен ашыңыз, сонда мен ИИ режимінде жауап беремін.','bot'); webLinks(q)} return }
+  busy=true; $('#sendB').disabled=true; $('#state').textContent='ойланып жатыр…';
+  const out=addMsg('Ойланып жатырмын…','bot think');
+  turns.push({role:'user',content:q}); while(turns.length>12) turns.shift(); if(turns[0].role!=='user') turns.shift();
+  try{
+    const {text}=await sp([{role:'user',content:RULES},{role:'assistant',content:'Түсіндім. Сұрағыңызды күтемін.'},...turns],{cache:false,modelTier:'default',onText:({text})=>{out.classList.remove('think');out.textContent=text;log.scrollTop=log.scrollHeight}});
+    out.classList.remove('think'); out.textContent=text; turns.push({role:'assistant',content:text});
+  }catch(e){ turns.pop(); out.classList.remove('think');
+    const fb=faq(q);
+    if(e&&e.code==='not_granted'){ sp=null; setMode(); out.textContent=fb||'ИИ режиміне рұқсат берілмеді. Дайын жауаптары бар батырмаларды қолданыңыз.' }
+    else if(e&&e.code==='rate_limited'){ out.textContent=fb||'Сұрақ тым көп болды, бір минуттан соң қайталаңыз.' }
+    else out.textContent=(e&&e.text)||fb||'Бір қате шықты. Қайта сұрап көріңіз.';
+  }finally{ busy=false; $('#sendB').disabled=false; $('#state').textContent='робот-көмекші' } }
+$('#chatF').addEventListener('submit',e=>{e.preventDefault();ask($('#chatIn').value)});
+(async()=>{ try{ if(window.claude){ const s=await window.claude.use('sample'); if(s){sp=s;setMode()} } }catch(_){} })();
+
+/* tabs */
+const tabs=[['#tabDocs','#paneDocs'],['#tabHuman','#paneHuman']];
+tabs.forEach(([t,p])=>$(t).onclick=()=>tabs.forEach(([t2,p2])=>{const on=t2===t;$(t2).setAttribute('aria-selected',on);$(p2).hidden=!on}));
+
+/* quiz */
+const QZ=[
+ {q:'Медеу Сәрсеке қай жылы туған?',o:['1929','1936','1945'],a:1,w:'1936 жылы 2 қаңтарда, Абыралы ауданының Қайнар ауылында.'},
+ {q:'Сәрсекеге Сәтбаевты зерттеуді кім ұсынды?',o:['Әзілхан Нұршайықов','Әлкей Марғұлан','Владимир Обручев'],a:1,w:'Академик Әлкей Марғұлан зерттеуді Семейден бастауға кеңес берді.'},
+ {q:'1980 жылғы «Сатпаев» қай сериямен шықты?',o:['«Нартұлға»','ЖЗЛ («Тамаша адамдар өмірі»)','«Атамұра»'],a:1,w:'Мәскеудегі «Молодая гвардия» баспасы, ЖЗЛ сериясы, 100 мың дана.'},
+ {q:'Автор қанша замандастың естелігін жинады?',o:['100-ден астам','400-ден астам','1000-нан астам'],a:1,w:'12 жыл ішінде 400-ден астам естелік жиналды.'},
+ {q:'1909 жылы Жезқазған кен орындары қанша сомаға сатылды?',o:['260 мың рубль','100 мың рубль','1 млн рубль'],a:0,w:'Британдық «Атбасар мыс кендерінің акционерлік қоғамына» 260 мың рубльге.'},
+ {q:'Сәтбаев Жезқазғанды неге теңеді?',o:['Алтын сандыққа','Бесіктегі балаға','Ұшқан құсқа'],a:1,w:'Обручевке: Жезқазған бесіктегі бала, болашақта алыпқа айналады.'}
+];
+let score=0; $('#total').textContent=QZ.length;
+QZ.forEach((it,i)=>{const box=document.createElement('div');box.className='q';
+  const t=document.createElement('p');t.className='t';t.textContent=(i+1)+'. '+it.q;box.appendChild(t);
+  const os=document.createElement('div');os.className='opts';const why=document.createElement('p');why.className='why';why.hidden=true;why.textContent=it.w;
+  it.o.forEach((o,j)=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.onclick=()=>{ if(os.dataset.done) return; os.dataset.done=1;
+    [...os.children].forEach((c,k)=>{c.disabled=true; if(k===it.a) c.classList.add('ok')}); if(j!==it.a) b.classList.add('no'); else {score++;$('#score').textContent=score} why.hidden=false};os.appendChild(b)});
+  box.appendChild(os);box.appendChild(why);$('#quizBox').appendChild(box)});
+</script>
+</body>
+</html>
